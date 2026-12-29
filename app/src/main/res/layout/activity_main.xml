@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/dashBg"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="8dp"
+    tools:context=".MainActivity">
+
+    <!-- 1. TOP STATUS & THEME BAR -->
+    <TextView
+        android:id="@+id/tvObdStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="OBD adapter searching..."
+        android:textColor="?attr/dashTextPrimary"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/themeToggleGroup"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/themeToggleGroup" />
+
+    <LinearLayout
+        android:id="@+id/themeToggleGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:background="@drawable/bg_card_outlined"
+        android:orientation="horizontal"
+        android:padding="1dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/btnLight"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="46dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_toggle_selector"
+            android:backgroundTint="@null"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="Light"
+            android:textAllCaps="false"
+            android:textColor="?attr/dashTextPrimary"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btnDark"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="46dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_toggle_selector"
+            android:backgroundTint="@null"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="Dark"
+            android:textAllCaps="false"
+            android:textColor="?attr/dashTextPrimary"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btnNight"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="46dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_toggle_selector"
+            android:backgroundTint="@null"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="Night"
+            android:textAllCaps="false"
+            android:textColor="?attr/dashTextPrimary"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvCoolantAlert"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Coolant normal. Warning above 110 °C"
+        android:textColor="?attr/dashTextPrimary"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="@id/themeToggleGroup"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/themeToggleGroup" />
+
+    <!-- 2. CENTER GAUGE CLUSTER -->
+    <LinearLayout
+        android:id="@+id/layoutEngineLoad"
+        android:layout_width="38dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_card_rounded"
+        android:backgroundTint="@null"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingVertical="6dp"
+        app:layout_constraintBottom_toBottomOf="@id/dialBoost"
+        app:layout_constraintEnd_toStartOf="@id/dialBoost"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/dialBoost">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LOAD"
+            android:textColor="?attr/dashTextSecondary"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvEngineLoadVal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="0%"
+            android:textColor="?attr/dashTextPrimary"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/progressEngineLoad"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="70dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="10dp"
+            android:max="100"
+            android:progress="0"
+            android:progressBackgroundTint="?attr/dashDialTrack"
+            android:progressTint="?attr/dashAccent"
+            android:rotation="-90" />
+    </LinearLayout>
+
+    <com.duster.dash.ui.DialView
+        android:id="@+id/dialBoost"
+        android:layout_width="108dp"
+        android:layout_height="108dp"
+        app:dialTitle="Boost"
+        app:dialUnit="psi"
+        app:minValue="0"
+        app:maxValue="30"
+        app:warningStart="24"
+        app:showDecimal="true"
+        app:layout_constraintBottom_toTopOf="@id/musicBar"
+        app:layout_constraintEnd_toStartOf="@id/dialSpeed"
+        app:layout_constraintStart_toEndOf="@id/layoutEngineLoad"
+        app:layout_constraintTop_toBottomOf="@id/themeToggleGroup" />
+
+    <com.duster.dash.ui.DialView
+        android:id="@+id/dialSpeed"
+        android:layout_width="155dp"
+        android:layout_height="155dp"
+        app:dialTitle="Speed"
+        app:dialUnit="km/h"
+        app:minValue="0"
+        app:maxValue="200"
+        app:warningStart="160"
+        app:showDecimal="false"
+        app:layout_constraintBottom_toTopOf="@id/musicBar"
+        app:layout_constraintEnd_toStartOf="@id/dialRpm"
+        app:layout_constraintStart_toEndOf="@id/dialBoost"
+        app:layout_constraintTop_toBottomOf="@id/themeToggleGroup" />
+
+    <com.duster.dash.ui.DialView
+        android:id="@+id/dialRpm"
+        android:layout_width="155dp"
+        android:layout_height="155dp"
+        app:dialTitle="Engine"
+        app:dialUnit="x1000 rpm"
+        app:minValue="0"
+        app:maxValue="6"
+        app:warningStart="4.5"
+        app:showDecimal="true"
+        app:layout_constraintBottom_toTopOf="@id/musicBar"
+        app:layout_constraintEnd_toStartOf="@id/dialCoolant"
+        app:layout_constraintStart_toEndOf="@id/dialSpeed"
+        app:layout_constraintTop_toBottomOf="@id/themeToggleGroup" />
+
+    <com.duster.dash.ui.DialView
+        android:id="@+id/dialCoolant"
+        android:layout_width="108dp"
+        android:layout_height="108dp"
+        app:dialTitle="Coolant"
+        app:dialUnit="°C"
+        app:minValue="40"
+        app:maxValue="130"
+        app:warningStart="110"
+        app:showDecimal="false"
+        app:layout_constraintBottom_toTopOf="@id/musicBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/dialRpm"
+        app:layout_constraintTop_toBottomOf="@id/themeToggleGroup" />
+
+    <!-- 3. MEDIA PLAYER BAR (Scaled to ~60%) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/musicBar"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_card_rounded"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavRow"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tvSongTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="No track playing"
+            android:textColor="?attr/dashTextPrimary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/btnPrev"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvArtistAlbum"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Open Spotify or Music Player"
+            android:textColor="?attr/dashTextSecondary"
+            android:textSize="9sp"
+            app:layout_constraintEnd_toStartOf="@id/btnPrev"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSongTitle" />
+
+        <ProgressBar
+            android:id="@+id/progressSong"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="3dp"
+            android:layout_marginEnd="20dp"
+            android:max="100"
+            android:progress="0"
+            android:progressBackgroundTint="?attr/dashDialTrack"
+            android:progressTint="?attr/dashAccent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnPrev"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <ImageButton
+            android:id="@+id/btnPrev"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="10dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Previous track"
+            android:src="@drawable/ic_skip_previous"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnPlayPause"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/dashTextPrimary" />
+
+        <ImageButton
+            android:id="@+id/btnPlayPause"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_play_circle"
+            android:contentDescription="Play or Pause"
+            android:src="@drawable/ic_play_arrow"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnNext"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/dashBg" />
+
+        <ImageButton
+            android:id="@+id/btnNext"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Next track"
+            android:src="@drawable/ic_skip_next"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/dashTextPrimary" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- 4. BOTTOM NAVIGATION BUTTONS (Scaled to ~60%) -->
+    <LinearLayout
+        android:id="@+id/bottomNavRow"
+        android:layout_width="0dp"
+        android:layout_height="36dp"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnHome"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_card_outlined"
+            android:text="Home"
+            android:textAllCaps="false"
+            android:textColor="?attr/dashTextPrimary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnMaps"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_card_outlined"
+            android:text="Maps"
+            android:textAllCaps="false"
+            android:textColor="?attr/dashTextPrimary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSettings"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_card_outlined"
+            android:text="Settings"
+            android:textAllCaps="false"
+            android:textColor="?attr/dashTextPrimary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

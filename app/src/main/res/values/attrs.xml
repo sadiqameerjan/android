@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="dashBg" format="color" />
+    <attr name="dashCardBg" format="color" />
+    <attr name="dashCardBorder" format="color" />
+    <attr name="dashTextPrimary" format="color" />
+    <attr name="dashTextSecondary" format="color" />
+    <attr name="dashAccent" format="color" />
+    <attr name="dashDialTrack" format="color" />
+    <attr name="dashWarningZone" format="color" />
+
+    <declare-styleable name="DialView">
+        <attr name="dialTitle" format="string" />
+        <attr name="dialUnit" format="string" />
+        <attr name="minValue" format="float" />
+        <attr name="maxValue" format="float" />
+        <attr name="warningStart" format="float" />
+        <attr name="showDecimal" format="boolean" />
+    </declare-styleable>
+</resources>
